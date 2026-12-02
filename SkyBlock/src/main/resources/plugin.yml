@@ -33,7 +33,33 @@ commands:
     usage: /spawnmason
   spawnfarmer:
     usage: /spawnfarmer
+  iscreate:
+    description: Создание нового острова
+    usage: /iscreate
+  istp:
+    usage: /istp
+  isdelete:
+    usage: /isdelete
+  spawn:
+    usage: /spawn
+  setspawn:
+    usage: /setspawn
+
 
 permissions:
-  skyblock.fillmine:
+  skyblock.fillmine1:
+    default: op
+  skyblock.fillmine2:
+    default: op
+  skyblock.fillmine3:
+    default: op
+  skyblock.startmine:
+    default: op
+  skyblock.stoptime:
+    default: op
+  skyblock.spawnmason:
+    default: op
+  skyblock.spawnfarmer:
+    default: op
+  skyblock.setspawn:
     default: op

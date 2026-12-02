@@ -33,8 +33,6 @@ public class PortalNether implements Listener
         if (world == null)
             return;
 
-        //Location destination = new Location(world, 100, 65, 200);
-
         event.setCancelled(true);
 
         Bukkit.getScheduler().runTask(plugin, () ->

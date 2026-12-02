@@ -8,13 +8,18 @@ import com.sk89q.worldguard.WorldGuard;
 
 public final class SkyBlock extends JavaPlugin
 {
+
+    private IslandManager islandManager;
+
     Mine mine1;
     Mine mine2;
     Mine mine3;
+    Spawn spawn;
 
     @Override
-    public void onEnable() {
-        // Plugin startup login
+    public void onEnable()
+    {
+        spawn = new Spawn();
         WorldGuard worldGuard = WorldGuard.getInstance();
         getLogger().info("WorldGuard подключён!");
         mine1 = new Mine("skyblocklobby", "skyblockmine1", this, 1);
@@ -26,6 +31,18 @@ public final class SkyBlock extends JavaPlugin
         mine3.CreateText(this,3);
 
         getServer().getPluginManager().registerEvents(new PortalNether(this, mine3.GetLocationSpawn()), this);
+
+        islandManager = new IslandManager(this);
+        getCommand("iscreate").setExecutor((sender, command, label, args) ->
+                {
+                    if (sender instanceof Player player)
+                    {
+                        islandManager.CreateIsland(player);
+                    }
+                    return true;
+                }
+        );
+
     }
 
     @Override
@@ -92,6 +109,34 @@ public final class SkyBlock extends JavaPlugin
                 Trader trader = new Trader();
                 trader.CreateFarmer(player.getLocation());
                 return true;
+            }
+        }
+        if(command.getName().equalsIgnoreCase("istp"))
+        {
+            if (sender instanceof Player player)
+            {
+                islandManager.TeleportIsland(player);
+            }
+        }
+        if(command.getName().equalsIgnoreCase("isdelete"))
+        {
+            if (sender instanceof Player player)
+            {
+                islandManager.DeleteIsland(player);
+            }
+        }
+        if(command.getName().equalsIgnoreCase("spawn"))
+        {
+            if (sender instanceof Player player)
+            {
+                spawn.TeleportSpawn(player);
+            }
+        }
+        if(command.getName().equalsIgnoreCase("setspawn"))
+        {
+            if (sender instanceof Player player)
+            {
+                spawn.SetSpawn(player);
             }
         }
 
