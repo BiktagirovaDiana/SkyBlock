@@ -1,0 +1,79 @@
+package Bik.skyBlock;
+
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.plugin.java.JavaPlugin;
+import com.sk89q.worldguard.WorldGuard;
+
+public final class SkyBlock extends JavaPlugin
+{
+    Mine mine1;
+    Mine mine2;
+    Mine mine3;
+
+    @Override
+    public void onEnable() {
+        // Plugin startup login
+        WorldGuard worldGuard = WorldGuard.getInstance();
+        getLogger().info("WorldGuard подключён!");
+        mine1 = new Mine("skyblocklobby", "skyblockmine1", this, 1);
+        mine2 = new Mine("skyblocklobby", "skyblockmine2", this, 2);
+        mine3 = new Mine("skyblocklobby", "skyblockmine3", this, 3);
+
+        mine1.CreateText(this,1);
+        mine2.CreateText(this,2);
+        mine3.CreateText(this,3);
+    }
+
+    @Override
+    public void onDisable()
+    {
+        if (mine1 != null) mine1.MineDisable();
+        if (mine2 != null) mine2.MineDisable();
+        if (mine3 != null) mine3.MineDisable();
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args)
+    {
+        if (command.getName().equalsIgnoreCase("fillmine1"))
+        {
+            mine1.FillMine(1);
+            sender.sendMessage("Шахта 1 заполнена!");
+
+            return true;
+        }
+        if (command.getName().equalsIgnoreCase("fillmine2"))
+        {
+            mine2.FillMine(2);
+            sender.sendMessage("Шахта 2 заполнена!");
+
+            return true;
+        }
+        if (command.getName().equalsIgnoreCase("fillmine3"))
+        {
+            mine3.FillMine(3);
+            sender.sendMessage("Шахта 3 заполнена!");
+
+            return true;
+        }
+        if (command.getName().equalsIgnoreCase("startmine"))
+        {
+            mine1.StartTimer(this, 1);
+            mine2.StartTimer(this, 2);
+            mine3.StartTimer(this, 3);
+            sender.sendMessage("Шахты запущены");
+            return true;
+        }
+        if (command.getName().equalsIgnoreCase("stopmine"))
+        {
+            mine1.StopTimer();
+            mine2.StopTimer();
+            mine3.StopTimer();
+            sender.sendMessage("Шахты остановлены");
+            return true;
+        }
+
+        return false;
+    }
+}

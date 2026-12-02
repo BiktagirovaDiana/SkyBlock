@@ -1,0 +1,36 @@
+name: SkyBlock
+version: '1.0-SNAPSHOT'
+
+main: Bik.skyBlock.SkyBlock
+api-version: '26.2'
+load: POSTWORLD
+
+
+depend:
+  - WorldEdit
+  - WorldGuard
+  - Multiverse-Core
+
+commands:
+  fillmine1:
+    description: Заполнение шахты 1
+    usage: /fillmine1
+    permission: skyblock.fillmine
+  fillmine2:
+    description: Заполнение шахты 2
+    usage: /fillmine2
+    permission: skyblock.fillmine
+
+  fillmine3:
+    description: Заполнение шахты 3
+    usage: /fillmine3
+    permission: skyblock.fillmine
+  startmine:
+    usage: /startmine
+  stopmine:
+    usage: /stopmine
+
+
+permissions:
+  skyblock.fillmine:
+    default: op
