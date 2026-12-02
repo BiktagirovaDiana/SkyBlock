@@ -23,18 +23,65 @@ import java.io.IOException;
 import com.sk89q.worldedit.regions.CuboidRegion;
 import com.sk89q.worldedit.world.block.BlockTypes;
 
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.scheduler.BukkitRunnable;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import java.util.List;
+
 public class IslandManager
 {
 
     private final JavaPlugin plugin;
 
-    private final int distance = 1000;
+    private final int distance = 250;
     private final int islandsPerRow = 100;
     private final int islandSize = 100;
+
+    private final Set<String> deletingIslands = new HashSet<>();
 
     public IslandManager(JavaPlugin plugin)
     {
         this.plugin = plugin;
+    }
+    private int GetFreeIslandId()
+    {
+        List<Integer> freeIds =
+                plugin.getConfig().getIntegerList("free-island-ids");
+
+        int id;
+
+        if (!freeIds.isEmpty())
+        {
+            id = freeIds.remove(0);
+
+            plugin.getConfig().set("free-island-ids", freeIds);
+        }
+        else
+        {
+            id = plugin.getConfig().getInt("next-island-id", 1);
+
+            plugin.getConfig().set("next-island-id", id + 1);
+        }
+
+        plugin.saveConfig();
+
+        return id;
+    }
+
+    private void ReleaseIslandId(int id)
+    {
+        List<Integer> freeIds = plugin.getConfig().getIntegerList("free-island-ids");
+
+        if (!freeIds.contains(id))
+        {
+            freeIds.add(id);
+        }
+
+        plugin.getConfig().set("free-island-ids", freeIds);
     }
 
     public void CreateIsland(Player player)
@@ -56,25 +103,23 @@ public class IslandManager
             return;
         }
 
-        //Получаем ID нового острова
-        int id = plugin.getConfig().getInt("next-island-id", 1);
-
-        //Рассчитываем координаты
-        int x = (id % islandsPerRow) * distance;
-        int z = (id / islandsPerRow) * distance;
-        int y = 100;
-
         try
         {
-            // Загружаем шаблон
             Clipboard clipboard = LoadSchematic();
 
-            // Резервируем ID острова
-            plugin.getConfig().set("next-island-id", id + 1);
-            plugin.saveConfig();
+            // Получаем и резервируем свободный ID
+            int id = GetFreeIslandId();
+
+            // Рассчитываем координаты острова
+            int x = (id % islandsPerRow) * distance;
+            int z = (id / islandsPerRow) * distance;
+            int y = 100;
 
             // Вставляем остров в мир
             PasteIsland(world, clipboard, x, y, z);
+
+            // Сохраняем информацию об острове
+            plugin.getConfig().set(path + ".id", id);
             plugin.getConfig().set(path + ".owner", playerName);
             plugin.getConfig().set(path + ".world", world.getName());
 
@@ -149,6 +194,13 @@ public class IslandManager
     }
     public void TeleportIsland(Player player)
     {
+        String path = "islands." + player.getName().toLowerCase();
+
+        if (deletingIslands.contains(path))
+        {
+            player.sendMessage("Ваш остров сейчас удаляется!");
+            return;
+        }
         Location location = GetIsland(player);
 
         if (location != null)
@@ -162,6 +214,14 @@ public class IslandManager
     }
     public void DeleteIsland(Player player)
     {
+        String path = "islands." + player.getName().toLowerCase();
+
+        if (deletingIslands.contains(path))
+        {
+            player.sendMessage("Остров уже удаляется!");
+            return;
+        }
+
         Location island = GetIsland(player);
 
         if (island == null)
@@ -170,7 +230,6 @@ public class IslandManager
             return;
         }
 
-        World world = island.getWorld();
         World lobby = Bukkit.getWorld("skyblocklobby");
 
         if (lobby == null)
@@ -179,68 +238,128 @@ public class IslandManager
             return;
         }
 
-        // Телепортируем игрока в лобби
         if (!player.teleport(lobby.getSpawnLocation()))
         {
-            player.sendMessage("Не удалось телепортироваться!");
+            player.sendMessage("Ошибка телепортации!");
             return;
         }
 
-        try
+        deletingIslands.add(path);
+
+        player.sendMessage("Началось удаление острова!");
+
+        // Начинаем удаление не в текущем тике
+        Bukkit.getScheduler().runTaskLater(plugin, () ->
         {
-            // Удаляем блоки острова
-            ClearIsland(world, island);
+            if (player.isOnline() && !player.getWorld().equals(lobby))
+            {
+                deletingIslands.remove(path);
+                player.sendMessage("Телепортация в лобби не завершена!");
+                return;
+            }
 
-            // Удаляем информацию об острове
-            String path = "islands." +
-                    player.getName().toLowerCase();
+            ClearIsland(island, player, path);
 
-            plugin.getConfig().set(path, null);
-            plugin.saveConfig();
-
-            player.sendMessage("Ваш остров удалён!");
-        }
-        catch (WorldEditException e)
-        {
-            player.sendMessage("Ошибка удаления острова!");
-            e.printStackTrace();
-        }
+        }, 1L);
     }
+    private void ClearIsland(Location island, Player player, String path)
+{
+    World world = island.getWorld();
 
-    private void ClearIsland(World world, Location island)
-            throws WorldEditException
+    int radius = islandSize / 2;
+
+    int minX = island.getBlockX() - radius;
+    int maxX = minX + islandSize - 1;
+
+    int minZ = island.getBlockZ() - radius;
+    int maxZ = minZ + islandSize - 1;
+
+    int minY = world.getMinHeight();
+    int maxY = world.getMaxHeight() - 1;
+
+    new BukkitRunnable()
     {
-        int x = island.getBlockX();
-        int z = island.getBlockZ();
+        private int x = minX;
+        private int y = maxY;
+        private int z = minZ;
 
-        int radius = islandSize / 2;
-
-        BlockVector3 min = BlockVector3.at(
-                x - radius,
-                world.getMinHeight(),
-                z - radius
-        );
-
-        BlockVector3 max = BlockVector3.at(
-                x + radius - 1,
-                world.getMaxHeight() - 1,
-                z + radius - 1
-        );
-
-        CuboidRegion region = new CuboidRegion(
-                BukkitAdapter.adapt(world),
-                min,
-                max
-        );
-
-        try (EditSession editSession = WorldEdit.getInstance()
-                .newEditSession(BukkitAdapter.adapt(world)))
+        @Override
+        public void run()
         {
-            editSession.setBlocks(
-                    region,
-                    BlockTypes.AIR.getDefaultState()
-            );
+            long startTime = System.nanoTime();
+
+            try
+            {
+                for (int i = 0; i < 5000; i++)
+                {
+                    Block block = world.getBlockAt(x, y, z);
+
+                    // Удаляем только существующие блоки
+                    if (!block.getType().isAir())
+                    {
+                        block.setType(Material.AIR, false);
+                    }
+
+                    // Переходим к следующему блоку
+                    y--;
+
+                    if (y < minY)
+                    {
+                        y = maxY;
+                        z++;
+                    }
+
+                    if (z > maxZ)
+                    {
+                        z = minZ;
+                        x++;
+                    }
+
+                    if (x > maxX)
+                    {
+                        cancel();
+
+                        //Получаем ID острова
+                        int id = plugin.getConfig().getInt(path + ".id");
+
+                        //Для старых островов, у которых ещё нет сохранённого ID
+                        if (!plugin.getConfig().contains(path + ".id"))
+                        {
+                            id = (island.getBlockZ() / distance) * islandsPerRow
+                                    + (island.getBlockX() / distance);
+                        }
+
+                        // Освобождаем позицию
+                        ReleaseIslandId(id);
+
+                        // Удаляем данные острова
+                        plugin.getConfig().set(path, null);
+                        plugin.saveConfig();
+
+                        deletingIslands.remove(path);
+
+                        if (player.isOnline())
+                            player.sendMessage("Ваш остров удалён!");
+
+                        return;
+                    }
+
+                    // Ограничиваем нагрузку на сервер
+                    if (System.nanoTime() - startTime >= 3_000_000L)
+                        return;
+                }
+            }
+            catch (RuntimeException e)
+            {
+                cancel();
+                deletingIslands.remove(path);
+
+                player.sendMessage("Ошибка удаления острова!");
+                e.printStackTrace();
+            }
         }
-    }
+
+    }.runTaskTimer(plugin, 1L, 1L);
+}
 
 }

@@ -1,5 +1,7 @@
 package Bik.skyBlock;
 
+import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -14,12 +16,12 @@ public final class SkyBlock extends JavaPlugin
     Mine mine1;
     Mine mine2;
     Mine mine3;
-    Spawn spawn;
+    //Spawn spawn;
 
     @Override
     public void onEnable()
     {
-        spawn = new Spawn();
+        //spawn = new Spawn();
         WorldGuard worldGuard = WorldGuard.getInstance();
         getLogger().info("WorldGuard подключён!");
         mine1 = new Mine("skyblocklobby", "skyblockmine1", this, 1);
@@ -122,22 +124,50 @@ public final class SkyBlock extends JavaPlugin
         {
             if (sender instanceof Player player)
             {
+                //spawn.TeleportSpawn(player);
                 islandManager.DeleteIsland(player);
             }
         }
-        if(command.getName().equalsIgnoreCase("spawn"))
+        if (command.getName().equalsIgnoreCase("spawn"))
         {
             if (sender instanceof Player player)
             {
-                spawn.TeleportSpawn(player);
+                World world = Bukkit.getWorld("skyblocklobby");
+
+                if (world == null)
+                {
+                    player.sendMessage("Мир лобби не найден!");
+                    return true;
+                }
+
+                player.teleport(world.getSpawnLocation());
             }
+
+            return true;
         }
-        if(command.getName().equalsIgnoreCase("setspawn"))
+        if (command.getName().equalsIgnoreCase("setspawn"))
         {
             if (sender instanceof Player player)
             {
-                spawn.SetSpawn(player);
+                World world = Bukkit.getWorld("skyblocklobby");
+
+                if (world == null || !player.getWorld().equals(world))
+                {
+                    player.sendMessage("Вы должны находиться в лобби!");
+                    return true;
+                }
+
+                if (world.setSpawnLocation(player.getLocation()))
+                {
+                    player.sendMessage("Точка спавна установлена!");
+                }
+                else
+                {
+                    player.sendMessage("Не удалось установить спавн!");
+                }
             }
+
+            return true;
         }
 
         return false;
