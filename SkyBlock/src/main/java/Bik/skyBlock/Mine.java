@@ -181,8 +181,10 @@ public class Mine
                 return Material.OAK_LOG;
             if (chance < 90)
                 return Material.GRAVEL;
-            if (chance < 101)
+            if (chance < 100)
                 return Material.COAL_ORE;
+            if (chance < 101)
+                return Material.IRON_ORE;
         }
         if(Number == 2)
         {
@@ -225,14 +227,12 @@ public class Mine
                 return Material.CRIMSON_NYLIUM;
             if(chance < 80)
                 return Material.WARPED_NYLIUM;
-            if(chance < 85)
-                return Material.GLOWSTONE;
             if(chance < 90)
-                return Material.NETHER_GOLD_ORE;
+                return Material.GLOWSTONE;
             if(chance < 95)
-                return Material.NETHER_QUARTZ_ORE;
+                return Material.NETHER_GOLD_ORE;
             if(chance < 100)
-                return Material.OBSIDIAN;
+                return Material.NETHER_QUARTZ_ORE;
             if (chance < 101)
                 return Material.ANCIENT_DEBRIS;
         }
