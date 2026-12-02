@@ -39,9 +39,12 @@ public class Mine
 
     private BukkitTask timer;
 
+    private Location LocationSpawn;
+
     public Mine(String worldName, String regionName, JavaPlugin plugin, int Number)
     {
         world = Bukkit.getWorld(worldName);
+
 
         if (world == null)
         {
@@ -61,9 +64,16 @@ public class Mine
         {
             throw new IllegalStateException("Регион не найден: " + regionName);
         }
-
         min = mine.getMinimumPoint();
         max = mine.getMaximumPoint();
+        double x = (min.x() + max.x() + 1) / 2.0;
+        double y = max.y() + 3.0;
+        double z = (min.z() + max.z() + 1) / 2.0;
+
+        LocationSpawn = new Location(world, x, y, z);
+
+
+
         CreateText(plugin, Number);
     }
     public void MineDisable()
@@ -84,14 +94,9 @@ public class Mine
             textDisplay.remove();
 
 
-        double x = (min.x() + max.x() + 1) / 2.0;
-        double y = max.y() + 3.0;
-        double z = (min.z() + max.z() + 1) / 2.0;
 
-        Location location = new Location(world, x, y, z);
-
-        location.getChunk().addPluginChunkTicket(plugin);
-        textDisplay = world.spawn(location, TextDisplay.class);
+        LocationSpawn.getChunk().addPluginChunkTicket(plugin);
+        textDisplay = world.spawn(LocationSpawn, TextDisplay.class);
 
         textDisplay.text(Component.text("Автошахта\nДо обновления: " + CurrentTime));
 
@@ -108,6 +113,7 @@ public class Mine
 
         CurrentTime = UpdateTimer;
         UpdateText();
+        StartTimer(plugin, Number);
 
     }
     public void StartTimer(JavaPlugin plugin, int Number)
@@ -197,6 +203,8 @@ public class Mine
                 return Material.DEEPSLATE_GOLD_ORE;
             if (chance < 99)
                 return Material.DEEPSLATE_DIAMOND_ORE;
+            if (chance < 100)
+                return Material.OBSIDIAN;
             if (chance < 101)
                 return Material.BONE_BLOCK;
         }
@@ -244,11 +252,6 @@ public class Mine
 
     public void TeleportPlayers()
     {
-        double x = (min.x() + max.x() + 1) / 2.0;
-        double y = max.y() + 3.0;
-        double z = (min.z() + max.z() + 1) / 2.0;
-
-        Location destination = new Location(world, x, y, z);
 
         for (Player player : world.getPlayers())
         {
@@ -262,9 +265,14 @@ public class Mine
 
             if (mine.contains(position))
             {
-                player.teleport(destination);
+                player.teleport(LocationSpawn);
             }
         }
+    }
+
+    public Location GetLocationSpawn()
+    {
+        return LocationSpawn;
     }
 
 }

@@ -2,6 +2,7 @@ package Bik.skyBlock;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import com.sk89q.worldguard.WorldGuard;
 
@@ -23,6 +24,8 @@ public final class SkyBlock extends JavaPlugin
         mine1.CreateText(this,1);
         mine2.CreateText(this,2);
         mine3.CreateText(this,3);
+
+        getServer().getPluginManager().registerEvents(new PortalNether(this, mine3.GetLocationSpawn()), this);
     }
 
     @Override
@@ -72,6 +75,24 @@ public final class SkyBlock extends JavaPlugin
             mine3.StopTimer();
             sender.sendMessage("Шахты остановлены");
             return true;
+        }
+        if(command.getName().equalsIgnoreCase("spawnmason"))
+        {
+            if (sender instanceof Player player)
+            {
+                Trader trader = new Trader();
+                trader.CreateMason(player.getLocation());
+                return true;
+            }
+        }
+        if(command.getName().equalsIgnoreCase("spawnfarmer"))
+        {
+            if (sender instanceof Player player)
+            {
+                Trader trader = new Trader();
+                trader.CreateFarmer(player.getLocation());
+                return true;
+            }
         }
 
         return false;

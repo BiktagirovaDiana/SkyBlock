@@ -29,7 +29,10 @@ commands:
     usage: /startmine
   stopmine:
     usage: /stopmine
-
+  spawnmason:
+    usage: /spawnmason
+  spawnfarmer:
+    usage: /spawnfarmer
 
 permissions:
   skyblock.fillmine:
