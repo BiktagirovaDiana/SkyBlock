@@ -29,10 +29,10 @@ commands:
     usage: /startmine
   stopmine:
     usage: /stopmine
-  spawnmason:
-    usage: /spawnmason
-  spawnfarmer:
-    usage: /spawnfarmer
+  spawnTrader:
+    description: Создание торговца
+    usage: /spawnTrader <type>
+    permission: skyblock.spawntrader
   iscreate:
     description: Создание нового острова
     usage: /iscreate
@@ -59,7 +59,5 @@ permissions:
     default: op
   skyblock.spawnmason:
     default: op
-  skyblock.spawnfarmer:
-    default: op
-  skyblock.setspawn:
+  skyblock.spawntrader:
     default: op

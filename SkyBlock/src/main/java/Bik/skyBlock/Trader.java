@@ -36,7 +36,15 @@ public class Trader
 
         config = YamlConfiguration.loadConfiguration(file);
     }
+    public List<String> GetTraderTypes()
+    {
+        return new ArrayList<>(config.getKeys(false));
+    }
 
+    public boolean HasTrader(String type)
+    {
+        return config.isConfigurationSection(type);
+    }
     void Setting(Villager villager)
     {
         villager.setAI(false);

@@ -8,6 +8,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import com.sk89q.worldguard.WorldGuard;
 
+import java.util.Locale;
+
+import java.util.List;
+
+
 public final class SkyBlock extends JavaPlugin
 {
 
@@ -16,7 +21,7 @@ public final class SkyBlock extends JavaPlugin
     Mine mine1;
     Mine mine2;
     Mine mine3;
-    //Spawn spawn;
+    private Trader trader;
 
     @Override
     public void onEnable()
@@ -44,7 +49,41 @@ public final class SkyBlock extends JavaPlugin
                     return true;
                 }
         );
+        trader = new Trader(this);
 
+        getCommand("spawnTrader").setExecutor((sender, command, label, args) ->
+        {
+            String type = args[0].toLowerCase(Locale.ROOT);
+
+            if (sender instanceof Player player)
+            {
+                if (!trader.HasTrader(type))
+                {
+                    player.sendMessage("Торговец не найден: " + type);
+                    return true;
+                }
+                trader.CreateTrader(player.getLocation(), type);
+
+                return true;
+            }
+            return true;
+        });
+        getCommand("spawnTrader").setTabCompleter((sender, command, alias, args) ->
+                {
+                    if (!sender.hasPermission("skyblock.spawntrader")) return List.of();
+
+                    if (args.length == 1)
+                    {
+                        return trader.GetTraderTypes()
+                                .stream()
+                                .filter(type -> type.toLowerCase(Locale.ROOT)
+                                        .startsWith(args[0].toLowerCase(Locale.ROOT)))
+                                .toList();
+                    }
+
+                    return List.of();
+                }
+        );
     }
 
     @Override

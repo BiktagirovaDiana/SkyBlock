@@ -181,7 +181,7 @@ public class Mine
                 return Material.OAK_LOG;
             if (chance < 90)
                 return Material.GRAVEL;
-            if (chance < 100)
+            if (chance < 95)
                 return Material.COAL_ORE;
             if (chance < 101)
                 return Material.IRON_ORE;

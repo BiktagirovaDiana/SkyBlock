@@ -194,8 +194,52 @@ botanist:
 
   trades:
     #Скупка ресурсов
-    - cost: BAMBOO
-      costAmount: 128
+    - cost: OAK_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: SPRUCE_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: BIRCH_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: JUNGLE_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: ACACIA_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: DARK_OAK_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: CHERRY_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 2
+
+    - cost: NETHER_WART
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: BROWN_MUSHROOM
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+    - cost: RED_MUSHROOM
+      costAmount: 32
       result: EMERALD
       resultAmount: 1
 
@@ -203,12 +247,75 @@ botanist:
       costAmount: 64
       result: EMERALD
       resultAmount: 1
-    #Продажа ресов
+
+    - cost: CACTUS
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+    - cost: BAMBOO
+      costAmount: 128
+      result: EMERALD
+      resultAmount: 1
+    #Продажа
+    - cost: EMERALD
+      costAmount: 4
+      result: OAK_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: SPRUCE_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: BIRCH_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: JUNGLE_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: ACACIA_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: DARK_OAK_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 6
+      result: CHERRY_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 8
+      result: NETHER_WART
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 8
+      result: BROWN_MUSHROOM
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 8
+      result: RED_MUSHROOM
+      resultAmount: 1
+
     - cost: EMERALD
       costAmount: 1
       result: SUGAR_CANE
       resultAmount: 1
 
+    - cost: EMERALD
+      costAmount: 1
+      result: CACTUS
+      resultAmount: 1
     - cost: EMERALD
       costAmount: 1
       result: BAMBOO

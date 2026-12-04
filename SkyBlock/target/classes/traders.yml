@@ -1,0 +1,322 @@
+mason:
+  name: "Шахтер"
+  profession: MASON
+  trades:
+    #Скупка ресурсов
+    - cost: GRANITE
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: DIORITE
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: ANDESITE
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: SAND
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: GRAVEL
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: COBBLESTONE
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: DEEPSLATE
+      costAmount: 32
+      result: EMERALD
+      resultAmount:  1
+
+    - cost: TUFF
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: OAK_LOG
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: LAPIS_LAZULI
+      costAmount: 20
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: REDSTONE
+      costAmount: 20
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: COAL
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: IRON_INGOT
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: GOLD_INGOT
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: DIAMOND
+      costAmount: 4
+      result: EMERALD
+      resultAmount: 1
+
+
+    #Продажа ресурсов
+    - cost: EMERALD
+      costAmount: 1
+      result: COAL
+      resultAmount: 4
+
+    - cost: EMERALD
+      costAmount: 1
+      result: LAPIS_LAZULI
+      resultAmount: 3
+
+    - cost: EMERALD
+      costAmount: 1
+      result: REDSTONE
+      resultAmount: 3
+
+    - cost: EMERALD
+      costAmount: 1
+      result: IRON_INGOT
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 2
+      result: GOLD_INGOT
+      resultAmount: 1
+
+
+farmer:
+  name: "Фермер"
+  profession: FARMER
+  trades:
+    #Скупка урожая
+    - cost: PUMPKIN
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: POTATO
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: CARROT
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: WHEAT
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: BEETROOT
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: SWEET_BERRIES
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+
+
+    - cost: MELON_SLICE
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+
+
+
+    # Продажа растений и семян
+    - cost: EMERALD
+      costAmount: 1
+      result: POTATO
+      resultAmount: 2
+
+    - cost: EMERALD
+      costAmount: 1
+      result: CARROT
+      resultAmount: 2
+
+    - cost: EMERALD
+      costAmount: 1
+      result: WHEAT_SEEDS
+      resultAmount: 4
+
+    - cost: EMERALD
+      costAmount: 1
+      result: BEETROOT_SEEDS
+      resultAmount: 2
+
+    - cost: EMERALD
+      costAmount: 1
+      result: SWEET_BERRIES
+      resultAmount: 2
+
+
+
+    - cost: EMERALD
+      costAmount: 1
+      result: PUMPKIN_SEEDS
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 1
+      result: MELON_SEEDS
+      resultAmount: 1
+
+botanist:
+  name: "Ботаник"
+  profession: FARMER
+
+  trades:
+    #Скупка ресурсов
+    - cost: OAK_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: SPRUCE_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: BIRCH_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: JUNGLE_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: ACACIA_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: DARK_OAK_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: CHERRY_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 2
+
+    - cost: NETHER_WART
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: BROWN_MUSHROOM
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+    - cost: RED_MUSHROOM
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: SUGAR_CANE
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: CACTUS
+      costAmount: 64
+      result: EMERALD
+      resultAmount: 1
+    - cost: BAMBOO
+      costAmount: 128
+      result: EMERALD
+      resultAmount: 1
+    #Продажа
+    - cost: EMERALD
+      costAmount: 4
+      result: OAK_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: SPRUCE_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: BIRCH_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: JUNGLE_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: ACACIA_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 4
+      result: DARK_OAK_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 6
+      result: CHERRY_SAPLING
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 8
+      result: NETHER_WART
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 8
+      result: BROWN_MUSHROOM
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 8
+      result: RED_MUSHROOM
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 1
+      result: SUGAR_CANE
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 1
+      result: CACTUS
+      resultAmount: 1
+    - cost: EMERALD
+      costAmount: 1
+      result: BAMBOO
+      resultAmount: 1
