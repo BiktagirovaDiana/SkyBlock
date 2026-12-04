@@ -33,9 +33,9 @@ public final class SkyBlock extends JavaPlugin
         mine2 = new Mine("skyblocklobby", "skyblockmine2", this, 2);
         mine3 = new Mine("skyblocklobby", "skyblockmine3", this, 3);
 
-        mine1.CreateText(this,1);
-        mine2.CreateText(this,2);
-        mine3.CreateText(this,3);
+        mine1.CreateText(1);
+        mine2.CreateText(2);
+        mine3.CreateText(3);
 
         getServer().getPluginManager().registerEvents(new PortalNether(this, mine3.GetLocationSpawn()), this);
 
@@ -120,9 +120,9 @@ public final class SkyBlock extends JavaPlugin
         }
         if (command.getName().equalsIgnoreCase("startmine"))
         {
-            mine1.StartTimer(this, 1);
-            mine2.StartTimer(this, 2);
-            mine3.StartTimer(this, 3);
+            mine1.StartTimer(1);
+            mine2.StartTimer(2);
+            mine3.StartTimer(3);
             sender.sendMessage("Шахты запущены");
             return true;
         }

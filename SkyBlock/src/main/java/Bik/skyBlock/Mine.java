@@ -11,9 +11,14 @@ import org.bukkit.World;
 import org.bukkit.Bukkit;
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
 
+import java.io.File;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.Random;
 
 import org.bukkit.Location;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.entity.Display;
@@ -41,8 +46,11 @@ public class Mine
 
     private Location LocationSpawn;
 
+    private JavaPlugin _plugin;
+
     public Mine(String worldName, String regionName, JavaPlugin plugin, int Number)
     {
+        _plugin = plugin;
         world = Bukkit.getWorld(worldName);
 
 
@@ -73,8 +81,7 @@ public class Mine
         LocationSpawn = new Location(world, x, y, z);
 
 
-
-        CreateText(plugin, Number);
+        CreateText(Number);
     }
     public void MineDisable()
     {
@@ -84,7 +91,7 @@ public class Mine
             textDisplay = null;
         }
     }
-    public void CreateText(JavaPlugin plugin, int Number)
+    public void CreateText(int Number)
     {
         //Остановка предыдущего таймера
         if (timer != null) timer.cancel();
@@ -93,9 +100,7 @@ public class Mine
         if (textDisplay != null)
             textDisplay.remove();
 
-
-
-        LocationSpawn.getChunk().addPluginChunkTicket(plugin);
+        LocationSpawn.getChunk().addPluginChunkTicket(_plugin);
         textDisplay = world.spawn(LocationSpawn, TextDisplay.class);
 
         textDisplay.text(Component.text("Автошахта\nДо обновления: " + CurrentTime));
@@ -113,16 +118,16 @@ public class Mine
 
         CurrentTime = UpdateTimer;
         UpdateText();
-        StartTimer(plugin, Number);
+        StartTimer(Number);
 
     }
-    public void StartTimer(JavaPlugin plugin, int Number)
+    public void StartTimer(int Number)
     {
         StopTimer();
         if (timer != null)
             return;
 
-        timer = Bukkit.getScheduler().runTaskTimer(plugin, () ->
+        timer = Bukkit.getScheduler().runTaskTimer(_plugin, () ->
         {
             CurrentTime--;
 
@@ -145,102 +150,65 @@ public class Mine
         }
         textDisplay.text(Component.text("Автошахта\nДо обновления: " + CurrentTime));
     }
+
+    public Map<Material, Integer> GetBlocks(int mineNumber)
+    {
+        File file = new File(_plugin.getDataFolder(), "mines.yml");
+        Map<Material, Integer> blocks = new EnumMap<>(Material.class);
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
+        ConfigurationSection section = config.getConfigurationSection("Level" + mineNumber);
+
+        if (section != null)
+        {
+            for (String key : section.getKeys(false))
+            {
+                Material material = Material.matchMaterial(key);
+
+                if (material != null)
+                {
+                    blocks.put(material, section.getInt(key));
+                }
+            }
+        }
+
+        return blocks;
+    }
     public void FillMine(int Number)
     {
+        Map<Material, Integer> blocks = GetBlocks(Number);
         TeleportPlayers();
         for (int x = min.x(); x <= max.x(); x++) {
             for (int y = min.y(); y <= max.y(); y++) {
                 for (int z = min.z(); z <= max.z(); z++)
                 {
-                    world.getBlockAt(x, y, z).setType(getRandomBlock(Number), false);
+                    world.getBlockAt(x, y, z).setType(GetRandomBlock(blocks), false);
                 }
             }
         }
     }
 
-    public Material getRandomBlock(int Number)
+    public Material GetRandomBlock(Map<Material, Integer> blocks)
     {
-        if(Number == 1)
+        int totalWeight = 0;
+
+        for (int weight : blocks.values())
+            totalWeight += weight;
+
+        if (totalWeight <= 0)
+            throw new IllegalArgumentException("Invalid weights");
+
+        int value = random.nextInt(totalWeight);
+
+        for (var entry : blocks.entrySet())
         {
+            value -= entry.getValue();
 
-            int chance = random.nextInt(100);
-
-            if (chance < 15)
-                return Material.STONE;
-            if (chance < 30)
-                return Material.DIRT;
-            if (chance < 40)
-                return Material.GRANITE;
-            if (chance < 50)
-                return Material.ANDESITE;
-            if (chance < 60)
-                return Material.DIORITE;
-            if (chance < 70)
-                return Material.SAND;
-            if (chance < 80)
-                return Material.OAK_LOG;
-            if (chance < 90)
-                return Material.GRAVEL;
-            if (chance < 95)
-                return Material.COAL_ORE;
-            if (chance < 101)
-                return Material.IRON_ORE;
+            if (value < 0)
+                return entry.getKey();
         }
-        if(Number == 2)
-        {
-            int chance = random.nextInt(100);
-            if (chance < 65)
-                return Material.DEEPSLATE;
-            if (chance < 75)
-                return Material.TUFF;
-            if (chance < 80)
-                return Material.DEEPSLATE_COAL_ORE;
-            if (chance < 85)
-                return Material.DEEPSLATE_IRON_ORE;
-            if (chance < 90)
-                return Material.DEEPSLATE_REDSTONE_ORE;
-            if (chance < 95)
-                return Material.DEEPSLATE_LAPIS_ORE;
-            if (chance < 98)
-                return Material.DEEPSLATE_GOLD_ORE;
-            if (chance < 99)
-                return Material.DEEPSLATE_DIAMOND_ORE;
-            if (chance < 100)
-                return Material.OBSIDIAN;
-            if (chance < 101)
-                return Material.BONE_BLOCK;
-        }
-
-        if(Number == 3)
-        {
-            int chance = random.nextInt(100);
-
-            if(chance < 40)
-                return Material.NETHERRACK;
-            if(chance < 50)
-                return Material.MAGMA_BLOCK;
-            if(chance < 60)
-                return Material.SOUL_SOIL;
-            if(chance < 70)
-                return Material.SOUL_SAND;
-            if(chance < 75)
-                return Material.CRIMSON_NYLIUM;
-            if(chance < 80)
-                return Material.WARPED_NYLIUM;
-            if(chance < 90)
-                return Material.GLOWSTONE;
-            if(chance < 95)
-                return Material.NETHER_GOLD_ORE;
-            if(chance < 100)
-                return Material.NETHER_QUARTZ_ORE;
-            if (chance < 101)
-                return Material.ANCIENT_DEBRIS;
-        }
-
 
         return Material.STONE;
-
-    };
+    }
     public void StopTimer()
     {
         if (timer != null)
@@ -252,7 +220,6 @@ public class Mine
 
     public void TeleportPlayers()
     {
-
         for (Player player : world.getPlayers())
         {
             Location loc = player.getLocation();
@@ -269,7 +236,6 @@ public class Mine
             }
         }
     }
-
     public Location GetLocationSpawn()
     {
         return LocationSpawn;
