@@ -99,8 +99,8 @@ public final class SkyBlock extends JavaPlugin
         {
             if (sender instanceof Player player)
             {
-                Trader trader = new Trader();
-                trader.CreateMason(player.getLocation());
+                Trader trader = new Trader(this);
+                trader.CreateTrader(player.getLocation(), "mason");
                 return true;
             }
         }
@@ -108,8 +108,8 @@ public final class SkyBlock extends JavaPlugin
         {
             if (sender instanceof Player player)
             {
-                Trader trader = new Trader();
-                trader.CreateFarmer(player.getLocation());
+                Trader trader = new Trader(this);
+                trader.CreateTrader(player.getLocation(), "farmer");
                 return true;
             }
         }
