@@ -320,3 +320,174 @@ botanist:
       costAmount: 1
       result: BAMBOO
       resultAmount: 1
+
+rancher:
+  name: "Животновод"
+  profession: BUTCHER
+
+  trades:
+    #Скупка ресурсов
+    - cost: FEATHER
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+    - cost: RABBIT_HIDE
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: WHITE_WOOL
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: EGG
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: LEATHER
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: RABBIT_FOOT
+      costAmount: 2
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: PORKCHOP
+      costAmount: 20
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: CHICKEN
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: RABBIT
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: MUTTON
+      costAmount: 12
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: BEEF
+      costAmount: 12
+      result: EMERALD
+      resultAmount: 1
+    #Продажа
+
+    - cost: EMERALD
+      costAmount: 1
+      result: FEATHER
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 1
+      result: WHITE_WOOL
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 2
+      result: EGG
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 2
+      result: LEATHER
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 16
+      result: CHICKEN_SPAWN_EGG
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 16
+      result: PIG_SPAWN_EGG
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 20
+      result: SHEEP_SPAWN_EGG
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 32
+      cost2: EGG
+      costAmount2: 16
+      result: COW_SPAWN_EGG
+      resultAmount: 1
+
+
+alchemist:
+  name: "Алхимик"
+  profession: CLERIC
+
+  trades:
+    #Скупка ресурсов
+    - cost: OAK_SAPLING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+inquisitor:
+  name: "Инквизитор"
+  profession: WEAPONSMITH
+  trades:
+    #Скупка ресурсов
+    - cost: ROTTEN_FLESH
+      costAmount: 32
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: BONE
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: STRING
+      costAmount: 16
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: GUNPOWDER
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: SPIDER_EYE
+      costAmount: 8
+      result: EMERALD
+      resultAmount: 1
+
+    - cost: WITHER_SKELETON_SKULL
+      costAmount: 1
+      result: EMERALD
+      resultAmount: 16
+
+    - cost: EMERALD
+      costAmount: 16
+      result: BONE
+      resultAmount: 2
+
+    - cost: EMERALD
+      costAmount: 16
+      result: STRING
+      resultAmount: 2
+
+    - cost: EMERALD
+      costAmount: 8
+      result: GUNPOWDER
+      resultAmount: 1
+
+    - cost: EMERALD
+      costAmount: 8
+      result: SPIDER_EYE
+      resultAmount: 1
+

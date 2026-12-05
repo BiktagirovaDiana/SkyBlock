@@ -29,9 +29,9 @@ public final class SkyBlock extends JavaPlugin
         //spawn = new Spawn();
         WorldGuard worldGuard = WorldGuard.getInstance();
         getLogger().info("WorldGuard подключён!");
-        mine1 = new Mine("skyblocklobby", "skyblockmine1", this, 1);
-        mine2 = new Mine("skyblocklobby", "skyblockmine2", this, 2);
-        mine3 = new Mine("skyblocklobby", "skyblockmine3", this, 3);
+        mine1 = new Mine("skyblockspawn", "skyblockmine1", this, 1);
+        mine2 = new Mine("skyblockspawn", "skyblockmine2", this, 2);
+        mine3 = new Mine("skyblockspawn", "skyblockmine3", this, 3);
 
         mine1.CreateText(1);
         mine2.CreateText(2);
@@ -171,7 +171,7 @@ public final class SkyBlock extends JavaPlugin
         {
             if (sender instanceof Player player)
             {
-                World world = Bukkit.getWorld("skyblocklobby");
+                World world = Bukkit.getWorld("skyblockspawn");
 
                 if (world == null)
                 {
@@ -188,7 +188,7 @@ public final class SkyBlock extends JavaPlugin
         {
             if (sender instanceof Player player)
             {
-                World world = Bukkit.getWorld("skyblocklobby");
+                World world = Bukkit.getWorld("skyblockspawn");
 
                 if (world == null || !player.getWorld().equals(world))
                 {

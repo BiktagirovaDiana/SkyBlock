@@ -83,13 +83,30 @@ public class Trader
         {
             Material cost = Material.valueOf(trade.get("cost").toString());
 
+
             int costAmount = ((Number) trade.get("costAmount")).intValue();
 
             Material result = Material.valueOf(trade.get("result").toString());
 
             int resultAmount = ((Number) trade.get("resultAmount")).intValue();
 
-            recipes.add(CreateTrade(cost, costAmount, result, resultAmount));
+            boolean hasCost2 = trade.containsKey("cost2");
+            boolean hasCostAmount2 = trade.containsKey("costAmount2");
+
+            if (hasCost2 != hasCostAmount2) {
+                throw new IllegalArgumentException(
+                        "Укажи cost2 и costAmount2 вместе для торговца " + type
+                );
+            }
+
+            Material cost2 = hasCost2
+                    ? Material.valueOf(trade.get("cost2").toString())
+                    : null;
+            int costAmount2 = hasCost2
+                    ? ((Number) trade.get("costAmount2")).intValue()
+                    : 0;
+
+            recipes.add(CreateTrade(cost, costAmount, result, resultAmount, cost2, costAmount2));
         }
 
         // Создание жителя
@@ -101,39 +118,41 @@ public class Trader
         Setting(villager);
         villager.setRecipes(recipes);
     }
-    private MerchantRecipe CreateTrade(Material cost, int costAmount, Material result, int resultAmount)
-    {
-        int maxStack = cost.getMaxStackSize();
 
-        if (costAmount <= 0 || costAmount > maxStack * 2)
-        {
+    private MerchantRecipe CreateTrade(
+            Material cost, int costAmount,
+            Material result, int resultAmount,
+            Material cost2, int costAmount2
+    ) {
+        int maxStack = cost.getMaxStackSize();
+        int maxCostAmount = cost2 == null ? maxStack * 2 : maxStack;
+
+        if (costAmount <= 0 || costAmount > maxCostAmount) {
             throw new IllegalArgumentException("Недопустимая стоимость: " + costAmount);
         }
 
-        if (resultAmount <= 0 ||
-                resultAmount > result.getMaxStackSize())
-        {
+        if (cost2 != null && (costAmount2 <= 0 || costAmount2 > cost2.getMaxStackSize())) {
+            throw new IllegalArgumentException("Недопустимая вторая стоимость: " + costAmount2);
+        }
+
+        if (resultAmount <= 0 || resultAmount > result.getMaxStackSize()) {
             throw new IllegalArgumentException("Недопустимое количество товара");
         }
 
-        MerchantRecipe recipe = new MerchantRecipe(new ItemStack(result, resultAmount), Integer.MAX_VALUE);
+        MerchantRecipe recipe = new MerchantRecipe(
+                new ItemStack(result, resultAmount), Integer.MAX_VALUE
+        );
 
-        if (costAmount > maxStack)
-        {
-            recipe.addIngredient(
-                    new ItemStack(cost, maxStack)
-            );
+        recipe.addIngredient(new ItemStack(cost, Math.min(costAmount, maxStack)));
 
+        if (cost2 != null) {
+            recipe.addIngredient(new ItemStack(cost2, costAmount2));
+        } else if (costAmount > maxStack) {
             recipe.addIngredient(new ItemStack(cost, costAmount - maxStack));
-        }
-        else
-        {
-            recipe.addIngredient(new ItemStack(cost, costAmount));
         }
 
         recipe.setPriceMultiplier(0.0F);
         recipe.setExperienceReward(false);
-
         return recipe;
     }
 
